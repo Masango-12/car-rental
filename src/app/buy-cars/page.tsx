@@ -11,6 +11,8 @@ import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/home/Footer';
 import { SlidersHorizontal } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 // Mock data for available cars for sale
 const mockCars = [
   {
@@ -203,7 +205,7 @@ export default function BuyCarsPage() {
   const [filteredCars, setFilteredCars] = useState(mockCars);
 
   // Apply category filter from URL on mount
-  const categoryParam = searchParams.get('category');
+  const categoryParam = searchParams?.get('category');
   const filteredByCategory = useMemo(() => {
     if (categoryParam && categoryParam !== 'all') {
       let filtered = [...mockCars];

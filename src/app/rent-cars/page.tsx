@@ -10,6 +10,8 @@ import RentalInformation from '@/components/rental/RentalInformation';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/home/Footer';
 
+export const dynamic = 'force-dynamic';
+
 // Mock data for available cars
 const mockCars = [
   {
@@ -185,7 +187,7 @@ export default function RentCarsPage() {
   const [sortBy, setSortBy] = useState('price-low');
 
   // Apply category filter from URL on mount
-  const categoryParam = searchParams.get('category');
+  const categoryParam = searchParams?.get('category');
   const filteredByCategory = useMemo(() => {
     if (categoryParam && categoryParam !== 'all') {
       let filtered = [...mockCars];
