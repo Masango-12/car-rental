@@ -16,6 +16,7 @@ export default function AddCar() {
     seats: '5',
     availability: 'Available' as 'Available' | 'Booked' | 'Sold',
     location: 'Yaoundé',
+    imageFile: null as File | null,
     image: '',
     engine: '',
     horsepower: '',
@@ -119,16 +120,31 @@ export default function AddCar() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Image URL *</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Car Image *</label>
                 <input
-                  type="url"
-                  name="image"
-                  value={formData.image}
-                  onChange={handleChange}
-                  required
+                  type="file"
+                  name="imageFile"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setFormData({ ...formData, imageFile: file });
+                      // Create a preview URL
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        setFormData(prev => ({ ...prev, image: reader.result as string }));
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                  accept="image/*"
+                  required={!formData.image}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="https://..."
                 />
+                {formData.image && (
+                  <div className="mt-2">
+                    <img src={formData.image} alt="Preview" className="w-32 h-24 object-cover rounded" />
+                  </div>
+                )}
               </div>
 
               <div>

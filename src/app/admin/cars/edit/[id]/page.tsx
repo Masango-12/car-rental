@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { ArrowLeft, Save, X } from 'lucide-react';
 import Link from 'next/link';
@@ -9,6 +9,7 @@ export default function EditCar() {
   const router = useRouter();
   const params = useParams();
   const carId = params.id as string;
+  const hasLoadedData = useRef(false);
   const [formData, setFormData] = useState({
     name: '',
     type: 'rental' as 'rental' | 'sale',
@@ -18,6 +19,7 @@ export default function EditCar() {
     seats: '5',
     availability: 'Available' as 'Available' | 'Booked' | 'Sold',
     location: 'Yaoundé',
+    imageFile: null as File | null,
     image: '',
     engine: '',
     horsepower: '',
@@ -32,16 +34,6 @@ export default function EditCar() {
     condition: 'New' as 'New' | 'Used',
   });
 
-  useEffect(() => {
-    const adminSession = localStorage.getItem('adminSession');
-    if (!adminSession) {
-      router.push('/admin/login');
-    }
-
-    // Load car data (mock - in production, fetch from API)
-    loadCarData();
-  }, [router, carId]);
-
   const loadCarData = () => {
     // Mock data - in production, this would be an API call
     const mockCar = {
@@ -53,6 +45,7 @@ export default function EditCar() {
       seats: '7',
       availability: 'Available' as 'Available' | 'Booked' | 'Sold',
       location: 'Yaoundé',
+      imageFile: null as File | null,
       image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80',
       engine: '2.8L 4-Cylinder',
       horsepower: '180',
@@ -68,6 +61,20 @@ export default function EditCar() {
     };
     setFormData(mockCar);
   };
+
+  useEffect(() => {
+    const adminSession = localStorage.getItem('adminSession');
+    if (!adminSession) {
+      router.push('/admin/login');
+      return;
+    }
+
+    // Load car data (mock - in production, fetch from API)
+    if (!hasLoadedData.current) {
+      hasLoadedData.current = true;
+      loadCarData();
+    }
+  }, [router, carId]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -151,16 +158,31 @@ export default function EditCar() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Image URL *</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Car Image *</label>
                 <input
-                  type="url"
-                  name="image"
-                  value={formData.image}
-                  onChange={handleChange}
-                  required
+                  type="file"
+                  name="imageFile"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setFormData({ ...formData, imageFile: file });
+                      // Create a preview URL
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        setFormData(prev => ({ ...prev, image: reader.result as string }));
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                  accept="image/*"
+                  required={!formData.image}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="https://..."
                 />
+                {formData.image && (
+                  <div className="mt-2">
+                    <img src={formData.image} alt="Preview" className="w-32 h-24 object-cover rounded" />
+                  </div>
+                )}
               </div>
 
               <div>

@@ -5,7 +5,6 @@ import FeaturedVehicles from '@/components/home/FeaturedVehicles';
 import VehicleCategories from '@/components/home/VehicleCategories';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import HowItWorks from '@/components/home/HowItWorks';
-import SpecialOffers from '@/components/home/SpecialOffers';
 import Testimonials from '@/components/home/Testimonials';
 import Statistics from '@/components/home/Statistics';
 import FAQ from '@/components/home/FAQ';
@@ -22,7 +21,6 @@ export default function Home() {
         <VehicleCategories />
         <WhyChooseUs />
         <HowItWorks />
-        <SpecialOffers />
         <Testimonials />
         <Statistics />
         <FAQ />

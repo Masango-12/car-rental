@@ -8,7 +8,8 @@ import {
   TrendingUp, 
   DollarSign,
   Calendar,
-  LogOut
+  LogOut,
+  MessageSquare
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -115,7 +116,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Link href="/admin/cars" className="bg-white rounded-xl shadow-sm p-6 border border-gray-200 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4">
               <div className="p-3 bg-blue-100 rounded-lg">
@@ -148,6 +149,18 @@ export default function AdminDashboard() {
               <div>
                 <h3 className="font-semibold text-gray-900">Sales</h3>
                 <p className="text-sm text-gray-600">Track vehicle sales</p>
+              </div>
+            </div>
+          </Link>
+
+          <Link href="/admin/messages" className="bg-white rounded-xl shadow-sm p-6 border border-gray-200 hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-orange-100 rounded-lg">
+                <MessageSquare className="h-6 w-6 text-orange-600" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900">Messages</h3>
+                <p className="text-sm text-gray-600">Chat with clients</p>
               </div>
             </div>
           </Link>
